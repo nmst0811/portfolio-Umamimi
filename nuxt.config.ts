@@ -34,6 +34,12 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#070c11' },
       ],
       link: [
+        // ブラウザのタブのアイコン(キャラクター)。public/ に置いた画像で、元は design/character/umamimi-2000.webp。
+        // favicon.ico は 16/32/48px の3枚入り。icon.png は Android・検索結果向け。
+        // apple-touch-icon.png は iOS のホーム画面用(透過が使えないので、サイトの背景色を敷いてある)
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/png', href: '/icon.png', sizes: '192x192' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
         // RSS(server/routes/rss.xml.get.ts)。リーダーがサイトから見つけられるようにする
         { rel: 'alternate', type: 'application/rss+xml', title: 'Umamimi', href: '/rss.xml' },
       ],
