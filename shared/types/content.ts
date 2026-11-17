@@ -68,8 +68,18 @@ export interface PostDetail extends Post {
 export interface EventItem {
   id: string
   name: string
-  date: string // 開催日(複数日なら初日)。並び順と、予定/終了の判定に使う
-  dateText?: string // 開催日の表記。複数日などを自由に書く(例: '2026/11/3〜11/5')
+  /**
+   * 日程が未定か。未定のあいだは、開催日の表記(dateText)だけを画面に出す(例: '3月上旬' '2026年冬')。
+   * 日程が決まったら、microCMS で「確定」にして開催日を入れる
+   */
+  undecided: boolean
+  /**
+   * 開催日(複数日なら初日)。並び順と、予定/終了の判定に使う。
+   * 日程が未定のときは、見込みの日(省略できる)。省略すると、開催予定の末尾に並び、自動では終了にならない
+   */
+  date?: string
+  /** 開催日の表記。複数日などを自由に書く(例: '2026/11/3〜11/5')。日程が未定のときは必須 */
+  dateText?: string
   place: string
   summary?: string // 概要(一覧に出す)
 }

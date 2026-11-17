@@ -8,7 +8,7 @@ const upcoming = computed(() => eventStatus(event.value.date, today.value) === '
 
 usePageMeta({
   title: event.value.name,
-  description: event.value.summary ?? `${event.value.dateText || formatDate(event.value.date)} ${event.value.place}`,
+  description: event.value.summary ?? `${eventDateLabel(event.value)} ${event.value.place}`,
 })
 </script>
 
@@ -27,7 +27,9 @@ usePageMeta({
 
     <p class="mt-6 flex flex-wrap items-baseline gap-x-5 text-sm text-muted">
       <span class="font-bold" :class="upcoming ? 'text-accent' : ''">{{ upcoming ? '予定' : '終了' }}</span>
-      <time :datetime="event.date">{{ event.dateText || formatDate(event.date) }}</time>
+      <!-- 日程が未定のときは、見込みの日が入っていても <time> にしない(日付として確定していないため) -->
+      <span v-if="event.undecided || !event.date">{{ eventDateLabel(event) }}<span class="ml-2">(日程未定)</span></span>
+      <time v-else :datetime="event.date">{{ eventDateLabel(event) }}</time>
       <span>{{ event.place }}</span>
     </p>
 

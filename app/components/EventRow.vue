@@ -10,15 +10,20 @@ const props = defineProps<{
   compact?: boolean
 }>()
 
-const md = computed(() => monthDay(props.event.date))
+// 日程が未定のイベントは、見込みの日が入っていても、月日は出さない(「3月上旬」などの表記を、下に出す)
+const md = computed(() => (props.event.undecided || !props.event.date ? undefined : monthDay(props.event.date)))
 </script>
 
 <template>
   <li class="group relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-x-4 py-4">
-    <time :datetime="event.date" class="leading-tight">
+    <time v-if="md" :datetime="event.date" class="leading-tight">
       <span class="block text-sm text-muted">{{ md.month }}月</span>
       <span class="block font-display text-4xl" :class="upcoming ? 'text-accent' : 'text-fg'">{{ md.day }}</span>
     </time>
+    <p v-else class="leading-tight">
+      <span class="block text-sm text-muted">日程</span>
+      <span class="block text-2xl font-bold" :class="upcoming ? 'text-accent' : 'text-fg'">未定</span>
+    </p>
     <div>
       <h3 class="font-bold">
         <NuxtLink

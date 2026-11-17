@@ -59,7 +59,10 @@ export interface CmsPost {
 export interface CmsEvent {
   id: string
   name: string
-  date: string
+  /** 日程。「未定」のときだけ未定扱い。空と「確定」は確定(この項目を足す前からあるイベントは、空のまま) */
+  dateStatus?: CmsSelect
+  /** 開催日。日程が確定のときは必須。未定のときは省略できる(未入力は、キーがないか null) */
+  date?: string | null
   dateText?: string
   place: string
   summary?: string
@@ -239,11 +242,27 @@ function mapLinks(links: CmsLink[] | undefined, where: string): LinkItem[] {
 
 export function mapEvent(raw: CmsEvent): EventItem {
   const where = `events/${raw.id}`
+  // 「未定」と完全に一致したときだけ未定扱い。それ以外(空、「確定」)は確定
+  const undecided = first(raw.dateStatus) === '未定'
+  const dateText = raw.dateText?.trim() || undefined
+  const date = raw.date ? toJstDate(raw.date) : undefined
+  if (undecided && !dateText) {
+    // 日程が未定のとき、画面に出せるのは開催日の表記だけ(「3月上旬」「2026年冬」など)
+    throw new Error(
+      `microCMS の ${where} の「開催日の表記」が空です。日程が「未定」のときは、「3月上旬」「2026年冬」のように時期を入力してください。`,
+    )
+  }
+  if (!undecided && !date) {
+    throw new Error(
+      `microCMS の ${where} の「開催日」が空です。日程が決まっていないときは、「日程」を「未定」にして、「開催日の表記」を入力してください。`,
+    )
+  }
   return {
     id: raw.id,
     name: required(raw.name, `${where} の「名称」`),
-    date: toJstDate(required(raw.date, `${where} の「開催日」`)),
-    dateText: raw.dateText?.trim() || undefined,
+    undecided,
+    date,
+    dateText,
     place: required(raw.place, `${where} の「場所」`),
     summary: raw.summary?.trim() || undefined,
   }

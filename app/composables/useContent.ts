@@ -2,7 +2,7 @@
 // 静的サイトにするときは、ビルド中に取得して各ページに埋め込まれる。ブラウザからは microCMS を呼ばない。
 import type { Ref } from 'vue'
 import type { EventDetail, EventItem, Post, PostDetail, Profile, Work, WorkDetail } from '#shared/types/content'
-import { eventStatus, todayInJst } from '#shared/utils/date'
+import { eventSortKey, eventStatus, todayInJst } from '#shared/utils/date'
 
 /** サーバー側のエラーの理由(microCMS が未設定、必須の項目が空、など)。ビルドのログに出す */
 const reasonOf = (error: { data?: { message?: string }; message?: string }) => error.data?.message ?? error.message ?? ''
@@ -56,16 +56,24 @@ export function useToday() {
   return today
 }
 
-/** イベントを、開催予定(近い順)と終了(新しい順)に分ける */
+/**
+ * イベントを、開催予定(近い順)と終了(新しい順)に分ける。
+ * 日程が未定のイベントは、見込みの日があればその日で、なければ開催予定の末尾に並べる。
+ * 終了に入るのは、開催日(または見込みの日)を過ぎたものだけ
+ */
 export async function useEvents() {
   // await のあとでは、Nuxt の文脈が失われて useToday(useState / onMounted)が使えない。先に呼ぶ
   const today = useToday()
   const events = await load<EventItem[]>('/api/events', () => [])
   const upcoming = computed(() =>
-    events.value.filter((e) => eventStatus(e.date, today.value) === '予定').sort((a, b) => a.date.localeCompare(b.date)),
+    events.value
+      .filter((e) => eventStatus(e.date, today.value) === '予定')
+      .sort((a, b) => eventSortKey(a.date).localeCompare(eventSortKey(b.date))),
   )
   const past = computed(() =>
-    events.value.filter((e) => eventStatus(e.date, today.value) === '終了').sort((a, b) => b.date.localeCompare(a.date)),
+    events.value
+      .filter((e) => eventStatus(e.date, today.value) === '終了')
+      .sort((a, b) => eventSortKey(b.date).localeCompare(eventSortKey(a.date))),
   )
   return { upcoming, past }
 }

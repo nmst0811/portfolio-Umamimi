@@ -107,9 +107,13 @@ export const samplePostDetails: PostDetail[] = samplePosts
   .map((post) => ({ ...post, body: sampleBody }))
 
 export const sampleEvents: EventItem[] = [
-  { id: 'e1', name: 'サンプルイベントの名称', date: '2026-11-03', dateText: '2026/11/3〜11/5', place: '大阪', summary: 'これは仮の概要です。イベントの内容を2〜3行で載せます。' },
-  { id: 'e2', name: 'サンプルイベントの名称', date: '2026-07-12', place: '東京' },
-  { id: 'e3', name: 'サンプルイベントの名称', date: '2026-02-23', place: '大阪', summary: '仮の概要です。' },
+  { id: 'e1', name: 'サンプルイベントの名称', undecided: false, date: '2026-11-03', dateText: '2026/11/3〜11/5', place: '大阪', summary: 'これは仮の概要です。イベントの内容を2〜3行で載せます。' },
+  { id: 'e2', name: 'サンプルイベントの名称', undecided: false, date: '2026-07-12', place: '東京' },
+  { id: 'e3', name: 'サンプルイベントの名称', undecided: false, date: '2026-02-23', place: '大阪', summary: '仮の概要です。' },
+  // 日程が未定のイベント。見込みの日(date)を入れると、その日で並び、過ぎたら終了になる
+  { id: 'e4', name: 'サンプルイベントの名称(日程未定)', undecided: true, date: '2026-12-10', dateText: '12月上旬', place: '大阪', summary: '日程が未定のイベントの例です。見込みの時期だけを載せます。' },
+  // 見込みの日がない未定のイベント。開催予定の末尾に並ぶ
+  { id: 'e5', name: 'サンプルイベントの名称(時期のみ)', undecided: true, dateText: '2027年冬', place: '東京' },
 ]
 
 export const sampleEventDetails: EventDetail[] = sampleEvents.map((item) => ({
