@@ -66,8 +66,9 @@ export default defineNuxtConfig({
     microcmsApiKey: process.env.MICROCMS_API_KEY ?? '',
     public: {
       // サイトの URL。OGP、canonical、sitemap、RSS の絶対 URL に使う(末尾の / は不要)。
-      // 本番以外(確認用のドメインなど)でビルドするときだけ、環境変数 SITE_URL で上書きする
-      siteUrl: process.env.SITE_URL ?? 'https://umamimi.saphir-vis.com',
+      // 本番以外(確認用のドメインなど)でビルドするときだけ、環境変数 SITE_URL で上書きする。
+      // 旧ドメイン(umamimi.saphir-vis.com)からも同じ内容を配信しているが、canonical・sitemap・RSS は、正の URL のこちらに揃える
+      siteUrl: process.env.SITE_URL ?? 'https://umamimi.dev',
       // フッターの「Google アナリティクスを使っています」の表示判定に使う(上の gaMeasurementId)
       gaMeasurementId,
     },

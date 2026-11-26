@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://umamimi.saphir-vis.com">https://umamimi.saphir-vis.com</a>
+  <a href="https://umamimi.dev">https://umamimi.dev</a>
 </p>
 
 <p align="center">
@@ -138,7 +138,7 @@ OGP 画像を作り直すとき(Windows と Microsoft Edge が必要)は、`powe
 | `MICROCMS_API_KEY` | microCMS の API キー。取得(GET)の権限だけで足ります。**公開しないこと** |
 | `MICROCMS_USE_SAMPLE` | `1` にすると、`npm run generate` を仮データで実行します(公開用のビルドでは付けません) |
 | `GA_MEASUREMENT_ID` | Google アナリティクスの計測 ID(`G-` で始まる)。設定したときだけ、計測とフッターの表記が出ます |
-| `SITE_URL` | サイトの URL。OGP や sitemap の絶対 URL に使います。本番以外のドメインでビルドするときだけ設定します(既定は `https://umamimi.saphir-vis.com`) |
+| `SITE_URL` | サイトの URL。OGP や sitemap の絶対 URL に使います。本番以外のドメインでビルドするときだけ設定します(既定は `https://umamimi.dev`) |
 
 `.env` は `.gitignore` で除外しています。
 
@@ -184,4 +184,4 @@ Cloudflare のビルド(GitHub の `main` ブランチと連携)で、次のよ�
 
 ## 連絡先
 
-お仕事のご依頼やご連絡は、[プロフィールページ](https://umamimi.saphir-vis.com/profile)のメールアドレスにお送りください。
+お仕事のご依頼やご連絡は、[プロフィールページ](https://umamimi.dev/profile)のメールアドレスにお送りください。
